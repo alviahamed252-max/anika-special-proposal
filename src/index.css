@@ -1,0 +1,156 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-bengali: 'Hind Siliguri', system-ui, -apple-system, sans-serif;
+    --font-display: 'Cormorant Garamond', 'Hind Siliguri', Georgia, serif;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background-color: #16081f;
+    color: #fdf4f8;
+    font-family: var(--font-bengali);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+}
+
+.font-display-serif {
+  font-family: var(--font-display);
+}
+
+.font-bengali {
+  font-family: var(--font-bengali);
+}
+
+/* Soft romantic purple-pink ambient background canvas */
+.romantic-canvas {
+  background:
+    radial-gradient(circle at 18% 15%, rgba(168, 85, 247, 0.28), transparent 45%),
+    radial-gradient(circle at 82% 20%, rgba(236, 72, 153, 0.24), transparent 45%),
+    radial-gradient(circle at 50% 85%, rgba(147, 51, 234, 0.26), transparent 55%),
+    linear-gradient(155deg, #16081f 0%, #240c33 48%, #2d0f36 78%, #1a0822 100%);
+}
+
+/* Frosted glass card surface */
+.glass-romantic {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.095) 0%,
+    rgba(244, 114, 182, 0.06) 50%,
+    rgba(168, 85, 247, 0.075) 100%
+  );
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(251, 207, 232, 0.2);
+  box-shadow:
+    0 24px 60px -15px rgba(10, 2, 18, 0.7),
+    0 0 42px -12px rgba(236, 72, 153, 0.22),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.16);
+}
+
+/* Interactive option card button */
+.glass-option {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(244, 180, 218, 0.2);
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.glass-option:hover {
+  background: rgba(236, 72, 153, 0.14);
+  border-color: rgba(244, 114, 182, 0.5);
+  box-shadow: 0 10px 26px -10px rgba(236, 72, 153, 0.35);
+  transform: translateY(-2px);
+}
+
+.glass-option:active {
+  transform: scale(0.985);
+}
+
+/* Primary romantic gradient button */
+.btn-romantic {
+  background: linear-gradient(135deg, #c026d3 0%, #ec4899 55%, #db2777 100%);
+  box-shadow:
+    0 12px 28px -8px rgba(236, 72, 153, 0.5),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.28);
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms ease,
+    filter 180ms ease;
+}
+
+.btn-romantic:hover {
+  filter: brightness(1.07);
+  box-shadow:
+    0 16px 34px -8px rgba(236, 72, 153, 0.65),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.35);
+  transform: translateY(-1px);
+}
+
+.btn-romantic:active {
+  transform: scale(0.98);
+}
+
+/* GPU-composited floating/falling animations for roses & petals */
+@keyframes petalFall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--petal-opacity, 0.72);
+  }
+  85% {
+    opacity: var(--petal-opacity, 0.72);
+  }
+  100% {
+    transform: translate3d(var(--drift-x, 60px), 112vh, 0) rotate(var(--spin-deg, 320deg));
+    opacity: 0;
+  }
+}
+
+@keyframes roseFloat {
+  0% {
+    transform: translate3d(0, 108vh, 0) scale(var(--rose-scale, 1)) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--rose-opacity, 0.45);
+  }
+  88% {
+    opacity: var(--rose-opacity, 0.45);
+  }
+  100% {
+    transform: translate3d(var(--drift-x, -40px), -14vh, 0) scale(var(--rose-scale, 1)) rotate(var(--spin-deg, 45deg));
+    opacity: 0;
+  }
+}
+
+.animate-petal-fall {
+  animation: petalFall var(--duration, 16s) linear infinite;
+  animation-delay: var(--delay, 0s);
+  will-change: transform, opacity;
+}
+
+.animate-rose-float {
+  animation: roseFloat var(--duration, 24s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-petal-fall,
+  .animate-rose-float {
+    animation: none !important;
+    opacity: 0.25 !important;
+  }
+}
