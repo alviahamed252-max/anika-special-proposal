@@ -78,13 +78,13 @@ export const PROPOSAL_STEPS: Record<number, ProposalStepContent> = {
     title: 'তুমি কি আমাকে একটু হলেও পছন্দ করো?',
     subtitle: 'ভেবেচিন্তে, নিজের মন যা বলে সেটাই বেছে নিও।',
     options: [
-      { id: 'yes', label: 'হ্যাঁ', variant: 'primary' },
-      { id: 'no', label: 'না', variant: 'muted' },
+      { id: 'yes', label: 'Yes', variant: 'default' },
+      { id: 'no', label: 'No', variant: 'default' },
       {
         id: 'soft_future',
         label:
-          'Yes বা No-এর বাইরে কিছু দিতে চাইনি, তবুও দিলাম—পরে কি দুজনে একসাথে রিলেশনশিপে আসতে পারি? 🥺💕',
-        variant: 'soft',
+          'হ্যাঁ বা না-এর বাইরে কিছু দিতে চাইনি, তবুও দিলাম—আমরা বন্ধুত্ব থেকে সম্পর্কটাকে কি আরেকটু কাছাকাছি নিয়ে আসতে পারি?',
+        variant: 'default',
       },
     ],
   },

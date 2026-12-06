@@ -291,7 +291,7 @@ export function StepFlow({
               {/* Primary / Standard Options */}
               <div
                 className={
-                  currentStep === 8 || currentStep === 9
+                  currentStep === 9
                     ? 'grid grid-cols-1 sm:grid-cols-2 gap-3.5'
                     : 'grid grid-cols-1 gap-3'
                 }
